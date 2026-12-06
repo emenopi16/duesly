@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duesly | Student Dues Tracker</title>
+
+<style>
+:root {
+    --cream: #F7F3EE;
+    --white: #FFFFFF;
+    --lavender: #A994B9;
+    --plum: #594263;
+    --pale: #EEE6F2;
+    --dark: #332C37;
+    --gray: #88808B;
+    --border: #EAE3EC;
+    --red: #D77B80;
+    --yellow: #D9AC62;
+    --green: #789B85;
+    --shadow: 0 5px 20px rgba(70, 48, 80, .06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--plum);
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    padding: 0 12px;
+}
+
+.logo span {
+    color: #D9C8E4;
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: #D6C8DC;
+    padding: 4px 13px 30px;
+}
+
+.nav-label {
+    font-size: 10px;
+    color: #C9B8D1;
+    letter-spacing: 2px;
+    margin: 15px 12px 10px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: #E8DFEC;
+    text-align: left;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #765E82;
+    color: white;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #806B89;
+    padding-top: 18px;
+    font-size: 11px;
+    color: #D6C8DC;
+    text-align: center;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 32px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: var(--dark);
+}
+
+.topbar p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.date-label {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 12px;
+    color: var(--plum);
+}
+
+/* PAGE SECTIONS */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 5px;
+}
+
+/* CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--pale);
+    font-size: 18px;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.stat-card .number {
+    font-size: 24px;
+    font-weight: 750;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    display: block;
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 5px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.panel-header h3 {
+    font-size: 15px;
+}
+
+.panel-header p {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
+.progress-track {
+    height: 11px;
+    background: var(--pale);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--lavender);
+    width: 0%;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--plum);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #72577F;
+}
+
+.btn-light {
+    background: var(--pale);
+    color: var(--plum);
+}
+
+.btn-light:hover {
+    background: #E2D5E9;
+}
+
+.btn-danger {
+    background: #F9E8E8;
+    color: #B94E56;
+}
+
+.btn-success {
+    background: #E8F1EA;
+    color: #547A60;
+}
+
+.btn-small {
+    padding: 7px 10px;
+    font-size: 11px;
+    margin: 2px;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 7px;
+    color: var(--dark);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: #FFFEFF;
+    border-radius: 9px;
+    outline: none;
+    color: var(--dark);
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 3px rgba(169,148,185,.15);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+/* TABLES */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    text-align: left;
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 650;
+    padding: 13px 12px;
+    background: #FAF8FB;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 13px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #F1EDF2;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #FCFAFD;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status.paid {
+    background: #E8F1EA;
+    color: #547A60;
+}
+
+.status.partial {
+    background: #FBF1DE;
+    color: #A47A31;
+}
+
+.status.unpaid {
+    background: #F9E8E8;
+    color: #B94E56;
+}
+
+/* SEARCH */
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.search-row input,
+.search-row select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 170px;
+}
+
+/* EMPTY STATE */
+
+.empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.empty span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* RECEIPT */
+
+.receipt {
+    display: none;
+    background: white;
+    border: 1px dashed var(--lavender);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.receipt h3 {
+    text-align: center;
+    color: var(--plum);
+    margin-bottom: 5px;
+}
+
+.receipt p {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 18px;
+}
+
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 25, 40, .5);
+    z-index: 50;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 470px;
+    border-radius: 16px;
+    padding: 25px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-box h3 {
+    color: var(--plum);
+    margin-bottom: 17px;
+}
+
+.modal-close {
+    float: right;
+    background: var(--pale);
+    color: var(--plum);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+}
+
+.history-item {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+    display: none;
+    background: var(--plum);
+    color: white;
+    border-radius: 8px;
+    padding: 9px 12px;
+}
+
+@media(max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .date-label {
+        display: none;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card .number {
+        font-size: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt, #receipt * {
+        visibility: visible;
+    }
+
+    #receipt {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="logo">Dues<span>ly.</span></div>
+    <div class="logo-sub">STUDENT ORGANIZATION TRACKER</div>
+
+    <div class="nav-label">MENU</div>
+
+    <button class="nav-btn active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">⌂</span> Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="showPage('register',this)">
+        <span class="nav-icon">＋</span> Register Student
+    </button>
+
+    <button class="nav-btn" onclick="showPage('payment',this)">
+        <span class="nav-icon">₱</span> Record Payment
+    </button>
+
+    <button class="nav-btn" onclick="showPage('records',this)">
+        <span class="nav-icon">▤</span> Student Records
+    </button>
+
+    <button class="nav-btn" onclick="showPage('summary',this)">
+        <span class="nav-icon">▥</span> Financial Summary
+    </button>
+
+    <div class="nav-label">SYSTEM</div>
+
+    <button class="nav-btn" onclick="showPage('settings',this)">
+        <span class="nav-icon">⚙</span> Settings
+    </button>
+
+    <div class="sidebar-bottom">
+        Duesly Student Tracker<br>
+        <span>Simple • Organized • Reliable</span>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome! Here's your organization overview.</p>
+            </div>
+        </div>
+        <div class="date-label" id="todayDate"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Total Students</h3>
+                    <div class="stat-icon">👥</div>
+                </div>
+                <div class="number" id="totalStudents">0</div>
+                <small>Registered members</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Expected Fees</h3>
+                    <div class="stat-icon">📋</div>
+                </div>
+                <div class="number" id="expectedFees">₱0.00</div>
+                <small>Total payable amount</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Collected Fees</h3>
+                    <div class="stat-icon">💰</div>
+                </div>
+                <div class="number" id="collectedFees">₱0.00</div>
+                <small>Total payments received</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Outstanding Balance</h3>
+                    <div class="stat-icon">⏳</div>
+                </div>
+                <div class="number" id="outstandingBalance">₱0.00</div>
+                <small>Remaining amount to collect</small>
+            </div>
+
+        </div>
+
+        <div class="content-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Collection Progress</h3>
+                        <p>Overall payment collection</p>
+                    </div>
+                    <strong id="progressPercent">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div class="progress-info">
+                    <span>Collected</span>
+                    <span id="progressAmount">₱0.00</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Payment Status</h3>
+                        <p>Member payment overview</p>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;padding:10px 0">
+                    <span style="font-size:13px">✓ Fully Paid</span>
+                    <strong id="paidCount">0</strong>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;padding:10px 0">
+                    <span style="font-size:13px">◷ Partial</span>
+                    <strong id="partialCount">0</strong>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;padding:10px 0">
+                    <span style="font-size:13px">○ Unpaid</span>
+                    <strong id="unpaidCount">0</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Payments</h3>
+                    <p>Latest recorded transactions</p>
+                </div>
+                <button class="btn btn-light" onclick="goToPage('records')">View Records</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>AMOUNT</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentPayments"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- REGISTER STUDENT -->
+    <section class="page" id="register">
+
+        <div class="section-heading">
+            <h2>Register New Student</h2>
+            <p>Add a new organization member to the tracker.</p>
+        </div>
+
+        <div class="panel">
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Student ID *</label>
+                        <input type="text" id="studentId" placeholder="e.g. 2026-0001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Section *</label>
+                        <input type="text" id="studentSection" placeholder="e.g. BSIS 1A" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Payable Fee (₱) *</label>
+                        <input type="number" id="studentFee" min="0.01" step="0.01" placeholder="Enter amount" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveStudentBtn">＋ Register Student</button>
+                    <button type="reset" class="btn btn-light" onclick="cancelEdit()">Clear Form</button>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="page" id="payment">
+
+        <div class="section-heading">
+            <h2>Record a Payment</h2>
+            <p>Record full or installment payments from members.</p>
+        </div>
+
+        <div class="panel">
+
+            <form id="paymentForm">
+
+                <div class="form-group">
+                    <label>Select Student *</label>
+                    <input list="studentOptions" id="paymentStudent" placeholder="Search by name or student ID..." required>
+                    <datalist id="studentOptions"></datalist>
+                </div>
+
+                <div id="studentPaymentInfo" style="display:none;background:var(--pale);padding:15px;border-radius:10px;margin-bottom:18px">
+                    <p style="font-size:12px;margin-bottom:8px"><strong id="infoName"></strong></p>
+                    <p style="font-size:12px;margin-bottom:5px">Total Fee: <strong id="infoFee"></strong></p>
+                    <p style="font-size:12px;margin-bottom:5px">Already Paid: <strong id="infoPaid"></strong></p>
+                    <p style="font-size:12px">Remaining Balance: <strong id="infoBalance"></strong></p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Payment Amount (₱) *</label>
+                        <input type="number" id="paymentAmount" min="0.01" step="0.01" placeholder="Enter payment" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Date *</label>
+                        <input type="date" id="paymentDate" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Payment</button>
+
+            </form>
+
+            <div class="receipt" id="receipt">
+                <h3>DUESLY</h3>
+                <p>STUDENT ORGANIZATION PAYMENT RECEIPT</p>
+
+                <div class="receipt-line">
+                    <span>Receipt No.</span>
+                    <strong id="receiptNumber"></strong>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Student Name</span>
+                    <strong id="receiptName"></strong>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Student ID</span>
+                    <strong id="receiptId"></strong>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Amount Paid</span>
+                    <strong id="receiptAmount"></strong>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Date</span>
+                    <strong id="receiptDate"></strong>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Remaining Balance</span>
+                    <strong id="receiptBalance"></strong>
+                </div>
+
+                <p style="margin-top:20px">Thank you for your payment!</p>
+
+                <button class="btn btn-primary no-print" onclick="window.print()">Print Receipt</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STUDENT RECORDS -->
+    <section class="page" id="records">
+
+        <div class="section-heading">
+            <h2>Student Records</h2>
+            <p>Search, manage, edit, and view member payment records.</p>
+        </div>
+
+        <div class="panel">
+
+            <div class="search-row">
+                <input type="search" id="recordSearch" placeholder="Search name, student ID, or section..." oninput="renderRecords()">
+
+                <select id="statusFilter" onchange="renderRecords()">
+                    <option value="all">All Status</option>
+                    <option value="paid">Fully Paid</option>
+                    <option value="partial">Partial</option>
+                    <option value="unpaid">Unpaid</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STUDENT ID</th>
+                            <th>NAME</th>
+                            <th>SECTION</th>
+                            <th>TOTAL FEE</th>
+                            <th>PAID</th>
+                            <th>BALANCE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="page" id="summary">
+
+        <div class="section-heading">
+            <h2>Financial Summary</h2>
+            <p>Overview of organization collections and outstanding balances.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Expected</h3>
+                <div class="number" id="summaryExpected">₱0.00</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Collected</h3>
+                <div class="number" id="summaryCollected">₱0.00</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Balance</h3>
+                <div class="number" id="summaryBalance">₱0.00</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <div class="number" id="summaryTransactions">0</div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Collection Report</h3>
+                    <p>Detailed member payment report</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="exportCSV()">↓ Export CSV</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STUDENT ID</th>
+                            <th>NAME</th>
+                            <th>EXPECTED</th>
+                            <th>COLLECTED</th>
+                            <th>BALANCE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+
+        <div class="section-heading">
+            <h2>Settings</h2>
+            <p>Manage your tracker and stored records.</p>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin-bottom:10px">About Duesly</h3>
+            <p style="font-size:13px;color:var(--gray);line-height:1.8">
+                Duesly is a student organization membership and event dues tracker.
+                It helps the treasurer manage member information, monitor installment
+                payments, and calculate outstanding balances.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin-bottom:10px">Data Management</h3>
+            <p style="font-size:13px;color:var(--gray);margin-bottom:18px">
+                Resetting will permanently remove all student records and payment history
+                saved in this browser.
+            </p>
+
+            <button class="btn btn-danger" onclick="confirmReset()">Reset All Records</button>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin-bottom:10px">Important Information</h3>
+            <p style="font-size:13px;color:var(--gray);line-height:1.8">
+                This version stores data in the browser using local storage.
+                Records are available on the browser and device where they were entered.
+                For multiple treasurers to share the same live records across devices,
+                a shared online database is required.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="modal" id="historyModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h3>Payment History</h3>
+        <p id="historyStudent" style="font-size:12px;color:var(--gray);margin-bottom:15px"></p>
+        <div id="historyContent"></div>
+    </div>
+</div>
+
+<script>
+/* STORAGE */
+
+const STORAGE_KEY = "duesly_students_v1";
+
+let students = [];
+let editingId = null;
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    students = Array.isArray(saved) ? saved : [];
+} catch {
+    students = [];
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+}
+
+function peso(amount) {
+    return "₱" + Number(amount || 0).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getPaid(student) {
+    return Number(student.paid || 0);
+}
+
+function getBalance(student) {
+    return Math.max(0, Number(student.fee) - getPaid(student));
+}
+
+function getStatus(student) {
+    if (getPaid(student) >= Number(student.fee)) return "paid";
+    if (getPaid(student) > 0) return "partial";
+    return "unpaid";
+}
+
+function statusLabel(status) {
+    if (status === "paid") return "Fully Paid";
+    if (status === "partial") return "Partial";
+    return "Unpaid";
+}
+
+function findStudent(id) {
+    return students.find(student => student.id === id);
+}
+
+/* NAVIGATION */
+
+const pageInfo = {
+    dashboard: ["Dashboard", "Welcome! Here's your organization overview."],
+    register: ["Register Student", "Add a new organization member."],
+    payment: ["Record Payment", "Manage full and installment payments."],
+    records: ["Student Records", "Manage your registered members."],
+    summary: ["Financial Summary", "View your organization's financial report."],
+    settings: ["Settings", "Manage your tracker."]
+};
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(nav => {
+        nav.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+    else {
+        const nav = [...document.querySelectorAll(".nav-btn")]
+            .find(item => item.getAttribute("onclick")?.includes("'" + page + "'"));
+        if (nav) nav.classList.add("active");
+    }
+
+    document.getElementById("pageTitle").textContent = pageInfo[page][0];
+    document.getElementById("pageSubtitle").textContent = pageInfo[page][1];
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    if (page === "records") renderRecords();
+    if (page === "payment") updateStudentOptions();
+    if (page === "summary") renderSummary();
+}
+
+function goToPage(page) {
+    showPage(page);
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+/* DASHBOARD */
+
+function updateDashboard() {
+    const totalStudents = students.length;
+    const expected = students.reduce((sum, s) => sum + Number(s.fee), 0);
+    const collected = students.reduce((sum, s) => sum + getPaid(s), 0);
+    const balance = Math.max(0, expected - collected);
+
+    const paid = students.filter(s => getStatus(s) === "paid").length;
+    const partial = students.filter(s => getStatus(s) === "partial").length;
+    const unpaid = students.filter(s => getStatus(s) === "unpaid").length;
+
+    const percent = expected > 0 ? Math.min(100, (collected / expected) * 100) : 0;
+
+    document.getElementById("totalStudents").textContent = totalStudents;
+    document.getElementById("expectedFees").textContent = peso(expected);
+    document.getElementById("collectedFees").textContent = peso(collected);
+    document.getElementById("outstandingBalance").textContent = peso(balance);
+
+    document.getElementById("paidCount").textContent = paid;
+    document.getElementById("partialCount").textContent = partial;
+    document.getElementById("unpaidCount").textContent = unpaid;
+
+    document.getElementById("progressPercent").textContent = percent.toFixed(1) + "%";
+    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressAmount").textContent = peso(collected);
+
+    renderRecentPayments();
+}
+
+function renderRecentPayments() {
+    const transactions = [];
+
+    students.forEach(student => {
+        (student.payments || []).forEach(payment => {
+            transactions.push({
+                name: student.name,
+                amount: payment.amount,
+                date: payment.date
+            });
+        });
+    });
+
+    transactions.sort((a, b) => b.date.localeCompare(a.date));
+
+    const tbody = document.getElementById("recentPayments");
+
+    if (!transactions.length) {
+        tbody.innerHTML = `<tr><td colspan="3">
+            <div class="empty"><span>🧾</span>No payments recorded yet.</div>
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = transactions.slice(0, 5).map(payment => `
+        <tr>
+            <td>${escapeHTML(payment.name)}</td>
+            <td><strong>${peso(payment.amount)}</strong></td>
+            <td>${escapeHTML(payment.date)}</td>
+        </tr>
+    `).join("");
+}
+
+/* REGISTER STUDENT */
+
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("studentId").value.trim();
+    const name = document.getElementById("studentName").value.trim();
+    const section = document.getElementById("studentSection").value.trim();
+    const fee = Number(document.getElementById("studentFee").value);
+
+    if (!id || !name || !section || !Number.isFinite(fee) || fee <= 0) {
+        alert("Please enter valid student information.");
+        return;
+    }
+
+    const duplicate = students.find(s =>
+        s.id.toLowerCase() === id.toLowerCase() && s.id !== editingId
+    );
+
+    if (duplicate) {
+        alert("This Student ID is already registered.");
+        return;
+    }
+
+    if (editingId) {
+        const student = findStudent(editingId);
+        if (!student) return;
+
+        if (fee < getPaid(student)) {
+            alert("The total fee cannot be lower than the amount already paid.");
+            return;
+        }
+
+        student.id = id;
+        student.name = name;
+        student.section = section;
+        student.fee = fee;
+
+        alert("Student information updated successfully!");
+        cancelEdit();
+
+    } else {
+        students.push({
+            id,
+            name,
+            section,
+            fee,
+            paid: 0,
+            payments: []
+        });
+
+        alert("Student registered successfully!");
+        this.reset();
+    }
+
+    saveData();
+    refreshAll();
+});
+
+function editStudent(id) {
+    const student = findStudent(id);
+    if (!student) return;
+
+    editingId = id;
+
+    document.getElementById("studentId").value = student.id;
+    document.getElementById("studentName").value = student.name;
+    document.getElementById("studentSection").value = student.section;
+    document.getElementById("studentFee").value = student.fee;
+
+    document.getElementById("saveStudentBtn").textContent = "Save Changes";
+
+    showPage("register");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelEdit() {
+    editingId = null;
+    document.getElementById("saveStudentBtn").textContent = "＋ Register Student";
+}
+
+/* DELETE STUDENT */
+
+function deleteStudent(id) {
+    const student = findStudent(id);
+    if (!student) return;
+
+    const confirmed = confirm(
+        "Delete " + student.name + "?\n\nThis will also delete their payment history."
+    );
+
+    if (!confirmed) return;
+
+    students = students.filter(s => s.id !== id);
+
+    saveData();
+    refreshAll();
+}
+
+/* STUDENT RECORDS */
+
+function renderRecords() {
+    const search = document.getElementById("recordSearch").value.toLowerCase().trim();
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = students.filter(student => {
+        const matchesSearch =
+            student.name.toLowerCase().includes(search) ||
+            student.id.toLowerCase().includes(search) ||
+            student.section.toLowerCase().includes(search);
+
+        const matchesStatus = filter === "all" || getStatus(student) === filter;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    const tbody = document.getElementById("recordsTable");
+
+    if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8">
+            <div class="empty"><span>👥</span>No matching student records found.</div>
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(student => {
+        const status = getStatus(student);
+
+        return `
+        <tr>
+            <td>${escapeHTML(student.id)}</td>
+            <td><strong>${escapeHTML(student.name)}</strong></td>
+            <td>${escapeHTML(student.section)}</td>
+            <td>${peso(student.fee)}</td>
+            <td>${peso(getPaid(student))}</td>
+            <td>${peso(getBalance(student))}</td>
+            <td><span class="status ${status}">${statusLabel(status)}</span></td>
+            <td>
+                <button class="btn btn-light btn-small" onclick="viewHistory('${encodeURIComponent(student.id)}')">History</button>
+                <button class="btn btn-light btn-small" onclick="editStudent('${encodeURIComponent(student.id)}')">Edit</button>
+                <button class="btn btn-danger btn-small" onclick="deleteStudent('${encodeURIComponent(student.id)}')">Delete</button>
+            </td>
+        </tr>
+        `;
+    }).join("");
+}
+
+/* PAYMENT SEARCH */
+
+function updateStudentOptions() {
+    const datalist = document.getElementById("studentOptions");
+
+    datalist.innerHTML = students.map(student => `
+        <option value="${escapeHTML(student.name)} (${escapeHTML(student.id)})"></option>
+    `).join("");
+}
+
+function getSelectedStudent() {
+    const value = document.getElementById("paymentStudent").value.trim();
+
+    return students.find(student =>
+        value === student.id ||
+        value.toLowerCase() === student.name.toLowerCase() ||
+        value === `${student.name} (${student.id})`
+    );
+}
+
+document.getElementById("paymentStudent").addEventListener("input", function() {
+    const student = getSelectedStudent();
+    const info = document.getElementById("studentPaymentInfo");
+
+    if (!student) {
+        info.style.display = "none";
+        return;
+    }
+
+    info.style.display = "block";
+
+    document.getElementById("infoName").textContent =
+        student.name + " (" + student.id + ")";
+
+    document.getElementById("infoFee").textContent = peso(student.fee);
+    document.getElementById("infoPaid").textContent = peso(getPaid(student));
+    document.getElementById("infoBalance").textContent = peso(getBalance(student));
+});
+
+/* RECORD PAYMENT */
+
+document.getElementById("paymentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const student = getSelectedStudent();
+    const amount = Number(document.getElementById("paymentAmount").value);
+    const date = document.getElementById("paymentDate").value;
+
+    if (!student) {
+        alert("Please select a registered student from the suggestions.");
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid payment amount.");
+        return;
+    }
+
+    if (!date) {
+        alert("Please select a payment date.");
+        return;
+    }
+
+    if (amount > getBalance(student) + 0.000001) {
+        alert("Payment exceeds the student's remaining balance of " +
+            peso(getBalance(student)) + ".");
+        return;
+    }
+
+    student.payments = student.payments || [];
+
+    student.payments.push({
+        amount: amount,
+        date: date
+    });
+
+    student.paid = student.payments.reduce(
+        (sum, payment) => sum + Number(payment.amount), 0
+    );
+
+    saveData();
+
+    showReceipt(student, amount, date);
+
+    document.getElementById("paymentForm").reset();
+    document.getElementById("studentPaymentInfo").style.display = "none";
+
+    refreshAll();
+});
+
+function showReceipt(student, amount, date) {
+    const receipt = document.getElementById("receipt");
+    const receiptNo = "DUE-" + Date.now().toString().slice(-8);
+
+    document.getElementById("receiptNumber").textContent = receiptNo;
+    document.getElementById("receiptName").textContent = student.name;
+    document.getElementById("receiptId").textContent = student.id;
+    document.getElementById("receiptAmount").textContent = peso(amount);
+    document.getElementById("receiptDate").textContent = date;
+    document.getElementById("receiptBalance").textContent = peso(getBalance(student));
+
+    receipt.style.display = "block";
+
+    receipt.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* PAYMENT HISTORY */
+
+function viewHistory(encodedId) {
+    const id = decodeURIComponent(encodedId);
+    const student = findStudent(id);
+
+    if (!student) return;
+
+    document.getElementById("historyStudent").textContent =
+        student.name + " • " + student.id;
+
+    const history = student.payments || [];
+    const container = document.getElementById("historyContent");
+
+    if (!history.length) {
+        container.innerHTML = `<div class="empty">No payment history available.</div>`;
+    } else {
+        container.innerHTML = history.map((payment, index) => `
+            <div class="history-item">
+                <span>Payment ${index + 1}<br>
+                    <small style="color:var(--gray)">${escapeHTML(payment.date)}</small>
+                </span>
+                <strong>${peso(payment.amount)}</strong>
+            </div>
+        `).join("");
+    }
+
+    document.getElementById("historyModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("historyModal").classList.remove("show");
+}
+
+document.getElementById("historyModal").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+});
+
+/* FINANCIAL SUMMARY */
+
+function renderSummary() {
+    const expected = students.reduce((sum, s) => sum + Number(s.fee), 0);
+    const collected = students.reduce((sum, s) => sum + getPaid(s), 0);
+    const balance = Math.max(0, expected - collected);
+
+    const transactions = students.reduce(
+        (sum, s) => sum + (s.payments || []).length, 0
+    );
+
+    document.getElementById("summaryExpected").textContent = peso(expected);
+    document.getElementById("summaryCollected").textContent = peso(collected);
+    document.getElementById("summaryBalance").textContent = peso(balance);
+    document.getElementById("summaryTransactions").textContent = transactions;
+
+    const tbody = document.getElementById("summaryTable");
+
+    if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="6">
+            <div class="empty">No student records available.</div>
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = students.map(student => {
+        const status = getStatus(student);
+
+        return `
+        <tr>
+            <td>${escapeHTML(student.id)}</td>
+            <td>${escapeHTML(student.name)}</td>
+            <td>${peso(student.fee)}</td>
+            <td>${peso(getPaid(student))}</td>
+            <td>${peso(getBalance(student))}</td>
+            <td><span class="status ${status}">${statusLabel(status)}</span></td>
+        </tr>
+        `;
+    }).join("");
+}
+
+/* CSV EXPORT */
+
+function exportCSV() {
+    if (!students.length) {
+        alert("There are no student records to export.");
+        return;
+    }
+
+    const rows = [
+        ["Student ID", "Name", "Section", "Total Fee", "Paid", "Balance", "Status"]
+    ];
+
+    students.forEach(student => {
+        rows.push([
+            student.id,
+            student.name,
+            student.section,
+            student.fee,
+            getPaid(student),
+            getBalance(student),
+            statusLabel(getStatus(student))
+        ]);
+    });
+
+    const csv = rows.map(row =>
+        row.map(value =>
+            '"' + String(value).replace(/"/g, '""') + '"'
+        ).join(",")
+    ).join("\n");
+
+    const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Duesly_Student_Records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+/* RESET ALL RECORDS */
+
+function confirmReset() {
+    if (!students.length) {
+        alert("There are no records to reset.");
+        return;
+    }
+
+    const first = confirm(
+        "Are you sure you want to reset ALL student records and payments?"
+    );
+
+    if (!first) return;
+
+    const second = confirm(
+        "FINAL CONFIRMATION: This action cannot be undone. Continue?"
+    );
+
+    if (!second) return;
+
+    students = [];
+    localStorage.removeItem(STORAGE_KEY);
+
+    cancelEdit();
+    document.getElementById("studentForm").reset();
+    document.getElementById("paymentForm").reset();
+    document.getElementById("receipt").style.display = "none";
+    document.getElementById("studentPaymentInfo").style.display = "none";
+
+    refreshAll();
+
+    alert("All records have been reset successfully.");
+}
+
+/* REFRESH EVERYTHING */
+
+function refreshAll() {
+    updateDashboard();
+    renderRecords();
+    renderSummary();
+    updateStudentOptions();
+}
+
+/* INITIALIZE */
+
+document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-PH", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+
+document.getElementById("paymentDate").value =
+    new Date().toISOString().slice(0, 10);
+
+refreshAll();
+
+</script>
+
+</body>
+</html>
